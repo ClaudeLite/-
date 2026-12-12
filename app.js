@@ -16,6 +16,9 @@ const ico = (n, s) => P[n] ? `<svg viewBox="0 0 24 24"${s ? ` style="${s}"` : ""
 $$("[data-ic]").forEach(e => e.insertAdjacentHTML("afterbegin", ico(e.dataset.ic)));
 
 /* ---------- tiện ích: link / icon / lưu trữ ---------- */
+/* tra bảng ICONS / LINKS trong config.js: ghi tên ngắn → ra link thật, không có trong bảng thì giữ nguyên */
+const ic = n => (typeof ICONS !== "undefined" && ICONS[n]) || n;
+const lk = n => (typeof LINKS !== "undefined" && LINKS[n]) || n;
 const isAbs = u => /^(https?:)?\/\//i.test(u) || /^(data|blob):/i.test(u);
 /* link github.com/.../blob/... → raw.githubusercontent.com/... */
 const ghRaw = u => { const m = u.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/([^?#]+)/i); return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}` : u; };
@@ -32,7 +35,7 @@ const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("
 /* link "#" (chưa điền) không được mở tab trống */
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href='#']");
-  if (a && a.target === "_blank") { e.preventDefault(); toast("Chưa có link — thêm vào config.js"); }
+  if (a && a.target === "_blank") { e.preventDefault(); toast("Chưa Cập Nhật Thông Tin"); }
 });
 /* ảnh icon lỗi → quay về chữ cái đầu (bắt sự kiện error ở pha capture) */
 addEventListener("error", e => {
@@ -50,7 +53,7 @@ let rainColor = "#7bff1c";
 function setTheme(id, save) {
   if (!themeIds.includes(id)) id = themeIds[0];
   root.setAttribute("data-theme", id);
-  if (save) { try { localStorage.setItem("ns-theme", id) } catch (e) {} }
+  if (save) { try { localStorage.setItem("hanh-theme", id) } catch (e) {} }
   const cs = getComputedStyle(root);
   rainColor = cs.getPropertyValue("--acc").trim() || rainColor;
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = cs.getPropertyValue("--bg").trim();
@@ -88,13 +91,14 @@ document.title = CONFIG.brand + " – Kho tài nguyên";
 $("#g-name").textContent = $("#logo").textContent = CONFIG.brand;
 $("#g-own").textContent = CONFIG.owner.toUpperCase();
 $("#g-on").textContent = $("#g-h").textContent = CONFIG.handle;
-$("#g-tg").textContent = "Telegram: " + CONFIG.telegram;
+$("#g-tg").textContent = CONFIG.telegram ? "Telegram: " + CONFIG.telegram : "";
 $("#owner").textContent = CONFIG.owner;
 $("#g-year").textContent = "NS // " + new Date().getFullYear();
 $("#avatar").textContent = CONFIG.brand;
 /* avatar nằm trong thư mục icon/ (ghi "avatar" thì tự thử .png .jpg .jpeg .webp) */
 (function () {
-  const n = String(CONFIG.avatar || "").trim(); if (!n) return;
+  if (typeof CONFIG.avatar !== "string") return;          // dạng { dir, list, seconds } → avatar.js lo
+  const n = CONFIG.avatar.trim(); if (!n) return;
   const list = /\.\w{3,4}$/.test(n) || isAbs(n) ? [asset(n, CONFIG.iconBase)] : [".png", ".jpg", ".jpeg", ".webp"].map(e => asset(n + e, CONFIG.iconBase));
   (function next(i) {
     if (i >= list.length) return;
@@ -113,7 +117,21 @@ $("#dl").onclick = () => L.download && L.download !== "#" ? open(L.download, "_b
    MÀN HÌNH CHÀO + NHẠC
    ========================================================================== */
 const pb = $("#pb"); let au = null, playing = false;
-const musicUrl = asset(CONFIG.music);
+let musicUrl = "";
+(async function pickMusic() {
+  const M = CONFIG.music; let list = [];
+  if (typeof M === "string") list = M ? [asset(M)] : [];
+  else if (M) {
+    const dir = M.dir || "music/";
+    list = (M.files || []).map(f => asset(f, dir));
+    if (!list.length) {                                     // files rỗng → tự dò nhac.mp3, 1.mp3 … 20.mp3
+      const c = ["nhac.mp3", ...Array.from({ length: 20 }, (_, i) => (i + 1) + ".mp3")].map(f => dir + f);
+      const ok = await Promise.all(c.map(u => fetch(u, { method: "HEAD" }).then(r => r.ok, () => false)));
+      list = c.filter((_, i) => ok[i]);
+    }
+  }
+  if (list.length) { musicUrl = list[rnd() * list.length | 0]; getAudio(); }   // nạp sẵn để bấm là phát
+})();
 const paint = () => { $("#player").classList.toggle("play", playing); pb.innerHTML = ico(playing ? "pause" : "play", "fill:currentColor;stroke:none"); };
 function getAudio() {
   if (!musicUrl) return null;
@@ -207,7 +225,7 @@ const isFav = x => favs.includes(x.name);
 /* không điền icon → tự tìm icon/<tên-ứng-dụng>.png (xem icon/README.txt) */
 const slug = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const thumb = (x, id) => {
-  const u = asset(x.icon, CONFIG.iconBase) || asset(slug(x.name) + ".png", CONFIG.iconBase);
+  const u = asset(ic(x.icon), CONFIG.iconBase) || asset(slug(x.name) + ".png", CONFIG.iconBase);
   return `<div class="thumb${u ? " has" : ""}"${id ? ` id="${id}"` : ""}>${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-fb="thumb">` : ""}<span>${esc((x.name.trim()[0] || "?").toUpperCase())}</span></div>`;
 };
 const tagsHtml = x =>
@@ -217,7 +235,8 @@ const noteHtml = x => NOTES[x.note] ? `<span class="pt vid">${ico("cam")}${NOTES
 
 /* chip game */
 $("#chips").innerHTML = CATS.map(c => {
-  const u = asset(c[2]);
+  if (!Array.isArray(c)) c = [c.id, c.name, c.icon];
+  const u = asset(ic(c[2]));
   return `<button class="chip${c[0] === "all" ? " on" : ""}" data-c="${c[0]}">${u ? `<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" data-fb="chip" data-l="${esc(c[1][0])}">` : `<span class="tl">${esc(c[1][0])}</span>`}${esc(c[1]).toUpperCase()}</button>`;
 }).join("");
 $("#chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; game = b.dataset.c; $$(".chip").forEach(x => x.classList.toggle("on", x === b)); render(); };
@@ -279,7 +298,7 @@ function openModal(i) {
   $("#m-d").innerHTML = fmt(x.desc).replace(/[.\s]+$/, "") + ". Nếu gặp lỗi, hãy liên hệ Admin để được hỗ trợ.";
   $("#m-s").innerHTML = (dl ? ["Nhấn nút TẢI FILE bên dưới", "Xem video hướng dẫn nếu mục có nhắc", "Làm theo từng bước"] : ["Nhấn nút MỞ LIÊN KẾT bên dưới", "Tải và cài đặt theo hướng dẫn", "Khởi động lại ứng dụng nếu cần"])
     .map((s, n) => `<div class="row"><span class="i">${n + 1}</span><div>${s}</div></div>`).join("");
-  $("#m-dt").textContent = dl ? "TẢI FILE" : "MỞ LIÊN KẾT"; $("#m-dl").href = x.link || "#";
+  $("#m-dt").textContent = dl ? "TẢI FILE" : "MỞ LIÊN KẾT"; $("#m-dl").href = lk(x.link) || "#";
   setTab("a"); $("#modal").classList.add("open");
 }
 const setTab = t => { $$(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t)); $("#tab-a").classList.toggle("hide", t !== "a"); $("#tab-b").classList.toggle("hide", t !== "b"); };
