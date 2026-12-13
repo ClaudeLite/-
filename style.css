@@ -10,8 +10,8 @@
 /* ---------- 0. Nền & reset ---------- */
 :root{
   --glow:rgba(var(--acc-rgb),.5);
-  --ff:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --fd:'Space Grotesk',var(--ff);
+  --ff:'Lexend',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fd:'Lexend',var(--ff);
   --fm:'JetBrains Mono',ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.2,.8,.2,1);
   --spring:cubic-bezier(.34,1.56,.64,1);

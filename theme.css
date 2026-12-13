@@ -1,150 +1,107 @@
 /* ==========================================================================
-   THEME.CSS  —  NƠI DUY NHẤT ĐỂ ĐỔI MÀU GIAO DIỆN
+   THEME.CSS  —  NƠI DUY NHẤT ĐỂ ĐỔI MÀU GIAO DIỆN (phong cách len / nỉ Coraline)
    --------------------------------------------------------------------------
-   Cách dùng:
-   1) Đổi bộ màu mặc định:  trong config.js sửa   theme: "h2"
-      (h2 | emerald | inferno | midnight)
-   2) Muốn màu riêng: copy cả khối [data-theme="h2"] bên dưới, đổi tên thành
-      [data-theme="ten-moi"], sửa mã màu, rồi thêm tên đó vào THEMES trong config.js
-   3) Người xem cũng có thể bấm nút 🎨 trên thanh đầu trang để đổi màu (tự nhớ).
+   5 bộ màu:  pink (Pink Palace) | garden (Other World Garden) | beldam (The Beldam)
+              bobinsky (Bobinsky) | tunnel (The Tunnel)
+   1) Bộ mặc định: trong config.js sửa   theme: "pink"
+   2) Muốn màu riêng: copy cả 1 khối [data-theme="..."], đổi tên, sửa mã màu,
+      rồi thêm tên đó vào THEMES trong config.js
+   3) Người xem bấm nút 🎨 trên thanh đầu trang để đổi màu (tự nhớ).
 
    Giải thích nhanh các biến:
      --acc / --acc-2 / --acc-3   màu nhấn chính / bản đậm hơn / màu phối thứ hai
-     --acc-rgb / --acc-3-rgb     cùng màu nhưng viết dạng R,G,B (dùng cho hiệu ứng phát sáng)
-     --on-acc                    màu chữ nằm trên nền màu nhấn (nút bấm)
-     --card-1 / --card-2         2 đầu dải màu nền của thẻ
+     --acc-rgb / --acc-3-rgb     cùng màu nhưng viết dạng R,G,B (dùng cho vầng sáng)
+     --on-acc                    màu chữ nằm trên nền màu nhấn
+     --card-1 / --card-2         2 đầu dải màu nền của miếng nỉ (thẻ)
+     --thread                    màu chỉ khâu (đường khâu tay quanh thẻ, mảnh ghép)
+     --button / --on-btn         màu chiếc cúc áo / màu biểu tượng nằm trên cúc
+     --heart                     màu trái tim Yêu thích
      --line / --line-2           viền thường / viền sáng
    ========================================================================== */
 
 
-/* ---- 0. Hanh — than chì × tím indigo × đỏ hồng (mặc định, theo ảnh mẫu) ---- */
-:root[data-theme="Hanh"]{
-  --bg:#0d0c11; --bg-2:#17141c;
-  --acc:#ff3b57; --acc-2:#c81e4a; --acc-3:#a855f7;
-  --tint:#dcc8ff; --on-acc:#ffffff;
-  --acc-rgb:255,59,87; --acc-3-rgb:168,85,247;
-  --warn:#fbbf24;
-  --card-1:#261e52; --card-2:#120e2a;
-  --panel:rgba(14,12,26,.86);
-  --line:#2f2a52; --line-2:#4a3a8f;
-  --text:#f4f2fb; --muted:#a09bbd; --silver:#d6d9e6;
-  --chrome:linear-gradient(180deg,#ffffff 0%,#c4cde0 38%,#69738a 52%,#dfe5f0 100%);
-  --st1:#e23a3a; --st2:#16a37f; --st3:#e8960f;
-}
-
-
-/* ---- 1. KAWASAKI NINJA H2 — Mirror Spark Black × Lime Green × Chrome (mặc định) ---- */
+/* ---- 1. PINK PALACE — hồng kẹo × cúc xanh ngọc × chỉ vàng (mặc định) ---- */
 :root,
-:root[data-theme="h2"]{
-  --bg:#050706;            /* đen gương Spark Black */
-  --bg-2:#0a100c;
-
-  --acc:#7bff1c;           /* Kawasaki lime */
-  --acc-2:#2fae00;         /* lime đậm */
-  --acc-3:#18f0c4;         /* mint – ánh phản chiếu hiện đại */
-  --tint:#d2ffae;
-  --on-acc:#06140a;
-  --acc-rgb:123,255,28;
-  --acc-3-rgb:24,240,196;
-  --warn:#ffc53d;          /* màu lưu ý (nhớ xem video...) */
-
-  --card-1:#13201a;
-  --card-2:#080d0a;
-  --panel:rgba(7,11,9,.88);
-  --line:#1f3626;
-  --line-2:#33603f;
-
-  --text:#eef8f0;
-  --muted:#8aa595;
-  --silver:#d5dfd9;
-  --chrome:linear-gradient(180deg,#ffffff 0%,#c9d6cf 36%,#56675e 52%,#e6efe9 100%);
-
-  --st1:#7bff1c; --st2:#18f0c4; --st3:#ffc53d;   /* 3 thẻ thống kê */
+:root[data-theme="pink"]{
+  --bg:#1c0f19; --bg-2:#2b1624;
+  --acc:#ff7ab8; --acc-2:#d6457f; --acc-3:#5fe0d0;
+  --tint:#ffd3e8; --on-acc:#2a0b1a;
+  --acc-rgb:255,122,184; --acc-3-rgb:95,224,208;
+  --warn:#ffd36b;
+  --card-1:#4d2943; --card-2:#2a1426;
+  --panel:rgba(36,17,31,.92);
+  --line:#6b3a5d; --line-2:#9a5a86;
+  --text:#fff0f7; --muted:#cba5bb; --silver:#f3dce8;
+  --chrome:linear-gradient(180deg,#fff6fb 0%,#ffc0dd 45%,#d6639b 55%,#ffe3f0 100%);
+  --st1:#ff6f91; --st2:#5fe0d0; --st3:#ffd36b;
+  --thread:#ffd36b; --button:#5fe0d0; --on-btn:#12312d; --heart:#ff3b6b;
+  --shade:rgba(8,0,6,.55);
 }
 
-
-/* ---- 2. H2 SX — Emerald Blazed Green (xanh ngọc + xanh trời) ---- */
-:root[data-theme="emerald"]{
-  --bg:#04090a;
-  --bg-2:#081214;
-
-  --acc:#19e6a8;
-  --acc-2:#00977a;
-  --acc-3:#5cc8ff;
-  --tint:#b6ffe8;
-  --on-acc:#03120e;
-  --acc-rgb:25,230,168;
-  --acc-3-rgb:92,200,255;
-  --warn:#ffd166;
-
-  --card-1:#0f1f22;
-  --card-2:#070f11;
-  --panel:rgba(5,12,14,.88);
-  --line:#17363a;
-  --line-2:#26606a;
-
-  --text:#ecfafa;
-  --muted:#86a8ab;
-  --silver:#d0e0e2;
-  --chrome:linear-gradient(180deg,#ffffff 0%,#c5dde0 36%,#546d72 52%,#e2f0f2 100%);
-
-  --st1:#19e6a8; --st2:#5cc8ff; --st3:#ffd166;
+/* ---- 2. OTHER WORLD GARDEN — xanh rêu × tím hoa phát sáng × chỉ vàng ---- */
+:root[data-theme="garden"]{
+  --bg:#0a1710; --bg-2:#112718;
+  --acc:#66e08a; --acc-2:#1f9d57; --acc-3:#c68bff;
+  --tint:#d4ffd9; --on-acc:#06180d;
+  --acc-rgb:102,224,138; --acc-3-rgb:198,139,255;
+  --warn:#ffe27a;
+  --card-1:#215036; --card-2:#102b1d;
+  --panel:rgba(10,27,17,.92);
+  --line:#2f6a48; --line-2:#4a9a6a;
+  --text:#effff3; --muted:#9fc9ad; --silver:#d9f0df;
+  --chrome:linear-gradient(180deg,#f4fff6 0%,#b6f0c4 45%,#3f9a62 55%,#e2ffe9 100%);
+  --st1:#66e08a; --st2:#c68bff; --st3:#ffe27a;
+  --thread:#ffe27a; --button:#c68bff; --on-btn:#2b1244; --heart:#ff5c8a;
+  --shade:rgba(0,10,4,.55);
 }
 
-
-/* ---- 3. INFERNO — Cam lửa ống xả × vàng (siêu nạp nóng) ---- */
-:root[data-theme="inferno"]{
-  --bg:#080504;
-  --bg-2:#120a07;
-
-  --acc:#ff6b1a;
-  --acc-2:#c2410c;
-  --acc-3:#ffd23f;
-  --tint:#ffd2b0;
-  --on-acc:#180701;
-  --acc-rgb:255,107,26;
-  --acc-3-rgb:255,210,63;
-  --warn:#ffd23f;
-
-  --card-1:#241410;
-  --card-2:#0e0806;
-  --panel:rgba(12,7,5,.88);
-  --line:#3a2118;
-  --line-2:#6b3a26;
-
-  --text:#fff3ec;
-  --muted:#b09286;
-  --silver:#e8d8d0;
-  --chrome:linear-gradient(180deg,#ffffff 0%,#ead3c8 36%,#7a5a4c 52%,#f6e6de 100%);
-
-  --st1:#ff6b1a; --st2:#ffd23f; --st3:#ff3b57;
+/* ---- 3. THE BELDAM — đen đỏ máu × cúc đen × chỉ bạc ---- */
+:root[data-theme="beldam"]{
+  --bg:#0e0709; --bg-2:#1b0b10;
+  --acc:#e8323f; --acc-2:#9a1626; --acc-3:#c5c8d8;
+  --tint:#ffd0d4; --on-acc:#ffffff;
+  --acc-rgb:232,50,63; --acc-3-rgb:197,200,216;
+  --warn:#ffcf5a;
+  --card-1:#3d1721; --card-2:#1b0a0f;
+  --panel:rgba(24,9,13,.93);
+  --line:#5a2230; --line-2:#8a3447;
+  --text:#f8eef0; --muted:#bc9ca4; --silver:#ddd7db;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#d9d9e4 40%,#6d6d7c 52%,#f1f1f6 100%);
+  --st1:#e8323f; --st2:#c5c8d8; --st3:#ffcf5a;
+  --thread:#d8dae8; --button:#23232d; --on-btn:#eceaf4; --heart:#ff3b4f;
+  --shade:rgba(0,0,0,.6);
 }
 
+/* ---- 4. BOBINSKY — cam xiếc × vàng × cúc xanh trời ---- */
+:root[data-theme="bobinsky"]{
+  --bg:#170e06; --bg-2:#26160a;
+  --acc:#ff9c33; --acc-2:#c65f0b; --acc-3:#4aa8ff;
+  --tint:#ffe0b8; --on-acc:#1c0d02;
+  --acc-rgb:255,156,51; --acc-3-rgb:74,168,255;
+  --warn:#fff07a;
+  --card-1:#4f2d13; --card-2:#26140a;
+  --panel:rgba(30,16,8,.92);
+  --line:#6e4220; --line-2:#a2672f;
+  --text:#fff4e8; --muted:#caa98c; --silver:#f2decb;
+  --chrome:linear-gradient(180deg,#fff8ee 0%,#ffd7a8 45%,#d27a22 55%,#ffeed9 100%);
+  --st1:#ff9c33; --st2:#4aa8ff; --st3:#fff07a;
+  --thread:#fff07a; --button:#4aa8ff; --on-btn:#07203d; --heart:#ff4d5e;
+  --shade:rgba(10,4,0,.58);
+}
 
-/* ---- 4. MIDNIGHT — Đỏ × tím (màu gốc của web cũ) ---- */
-:root[data-theme="midnight"]{
-  --bg:#0b0a10;
-  --bg-2:#120e2a;
-
-  --acc:#ff3b57;
-  --acc-2:#c81e4a;
-  --acc-3:#a855f7;
-  --tint:#d8b4fe;
-  --on-acc:#ffffff;
-  --acc-rgb:255,59,87;
-  --acc-3-rgb:168,85,247;
-  --warn:#fbbf24;
-
-  --card-1:#241c4c;
-  --card-2:#120e2a;
-  --panel:rgba(10,8,18,.86);
-  --line:#2f2a52;
-  --line-2:#4a3a8f;
-
-  --text:#f4f2fb;
-  --muted:#a09bbd;
-  --silver:#cfd6e4;
-  --chrome:linear-gradient(180deg,#ffffff 0%,#c4cde0 38%,#69738a 52%,#dfe5f0 100%);
-
-  --st1:#e23a3a; --st2:#16a37f; --st3:#e8960f;
+/* ---- 5. THE TUNNEL — chàm tím × xanh băng × cúc hồng ---- */
+:root[data-theme="tunnel"]{
+  --bg:#080b1a; --bg-2:#10143a;
+  --acc:#8f86ff; --acc-2:#5646d9; --acc-3:#4fe3ff;
+  --tint:#d4d8ff; --on-acc:#0a0820;
+  --acc-rgb:143,134,255; --acc-3-rgb:79,227,255;
+  --warn:#ffe27a;
+  --card-1:#2a2d68; --card-2:#12143a;
+  --panel:rgba(10,12,36,.92);
+  --line:#383d86; --line-2:#5961c4;
+  --text:#eef0ff; --muted:#a4a9d9; --silver:#d9dbf5;
+  --chrome:linear-gradient(180deg,#f6f7ff 0%,#c3c9ff 45%,#5b63c8 55%,#e8eaff 100%);
+  --st1:#8f86ff; --st2:#4fe3ff; --st3:#ffe27a;
+  --thread:#bfe6ff; --button:#ff7ab8; --on-btn:#3a0d24; --heart:#ff5ca0;
+  --shade:rgba(0,0,12,.6);
 }

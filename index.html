@@ -7,7 +7,7 @@
 <title>Hanh Dev</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Màu (đổi màu ở theme.css) rồi mới tới bố cục/hiệu ứng -->
 <link rel="stylesheet" href="theme.css">
@@ -38,13 +38,13 @@ t=t||(typeof CONFIG!=="undefined"&&CONFIG.theme)||"Hanh";document.documentElemen
 <div id="gate"><canvas id="rain"></canvas>
   <div class="gate-card">
     <div class="gate-ico">☭</div>
-    <div class="tiny">Cung Cấp Dịch Vụ Miễn Phí</div>
-    <h1>Welcome To <b id="g-name">Hanh Dev</b></h1>
-    <div class="badges"><span>Admim</span><i>●</i><span id="g-own">@hanhluoitap</span></div>
-    <div class="status"><span><i></i><span id="g-on">Hanh Dev</span> ONLINE</span><span>• Tình Trạng Hoạt Động</span></div>
-    <p class="d">Kho lưu trữ mod và tiện ích của <span id="g-h">Hanh</span><b id="g-tg"></b></p>
-    <button class="btn-main" id="enter"><span style="flex:none">☭</span><span>VÀO WEB NGAY</span><u data-ic="right"></u></button>
-    <div class="gate-foot"><span>Đang Lấy Dữ Liệu</span><span id="g-year"></span></div>
+    <div class="tiny">Chia sẻ file miễn phí</div>
+    <h1>Chào mừng đến <b id="g-name">Hanh Dev</b></h1>
+    <div class="badges"><span>Admin</span><i>●</i><span id="g-own">@hanhluoitap</span></div>
+    <div class="status"><span><i></i><span id="g-on">Hanh Dev</span> ONLINE</span><span></span></div>
+    <p class="d">Kho file của <span id="g-h">Hanh</span><b id="g-tg"></b></p>
+    <button class="btn-main" id="enter"><span style="flex:none">☭</span><span>Vào web</span><u data-ic="right"></u></button>
+    <div class="gate-foot"><span id="g-year"></span></div>
   </div>
 </div>
 
@@ -72,7 +72,7 @@ t=t||(typeof CONFIG!=="undefined"&&CONFIG.theme)||"Hanh";document.documentElemen
     <div class="name"><span id="owner">hanhluoitap</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.3l3 3 6-6.3"/></svg></div>
     <h1 class="logo"><small>☭</small><span id="logo">Hanh Dev</span><small>☭</small></h1>
     <div class="scan"></div>
-    <button class="cta" id="dl"><s>☭</s><u data-ic="pad"></u>Sử Dụng Dịch Vụ Ngay<u data-ic="down"></u><s>☭</s></button>
+    <button class="cta" id="dl"><s>☭</s><u data-ic="pad"></u>Xem file<u data-ic="down"></u><s>☭</s></button>
     <div class="stats">
       <div class="stat"><div class="ic" data-ic="eye"></div><div><b id="s1">0</b><span>LƯỢT XEM</span></div></div>
       <div class="stat"><div class="ic" data-ic="refresh"></div><div><b id="s2">0</b><span>CẬP NHẬT</span></div><svg class="wv" viewBox="0 0 60 24"><path pathLength="1" d="M0 16C8 4 14 4 22 13S38 22 46 10 56 6 60 8"/></svg></div>
@@ -82,7 +82,7 @@ t=t||(typeof CONFIG!=="undefined"&&CONFIG.theme)||"Hanh";document.documentElemen
 
   <div class="tag"><u data-ic="rss"></u>MẠNG XÃ HỘI</div>
   <div class="grid2"><a class="soc" href="#" id="l-yt" target="_blank" rel="noopener"><u data-ic="yt" style="color:#ff0000"></u>Youtube</a><a class="soc" href="#" id="l-tt" target="_blank" rel="noopener"><u data-ic="note" style="color:#25f4ee"></u>TikTok</a></div>
-  <div class="tag"><u data-ic="bell"></u>NHÓM THÔNG BÁO BẮT BUỘC VÀO</div>
+  <div class="tag"><u data-ic="bell"></u>Nhóm thông báo</div>
   <div class="grid2"><a class="soc" href="#" id="l-tg" target="_blank" rel="noopener"><u data-ic="send" style="color:#38bdf8"></u>Kênh Telegram</a><a class="soc" href="Chưa có Thông Tin" id="l-dc" target="_blank" rel="noopener"><u data-ic="chat" style="color:#8b9bff"></u>Kênh Discord</a></div>
 
   <div class="quick">
@@ -93,8 +93,8 @@ t=t||(typeof CONFIG!=="undefined"&&CONFIG.theme)||"Hanh";document.documentElemen
   <div class="flt"><div class="fh"><span><u data-ic="sliders"></u>BỘ LỌC</span><button id="reset">Đặt lại</button></div><div class="ft" id="types"></div>
     <div class="sort"><span><u data-ic="sort"></u>SẮP XẾP</span><select id="sort" aria-label="Sắp xếp"><option value="def">Mặc định</option><option value="new">Mới nhất</option><option value="az">A đến Z</option></select></div></div>
   <div class="bar">
-    <div class="search"><label><u data-ic="search"></u><input id="q" placeholder="Tìm file, game, mod, hướng dẫn…" aria-label="Tìm kiếm"></label><button id="qb">Tìm kiếm</button></div>
-    <p class="hint">Hỗ trợ tiếng Việt có dấu / không dấu và từ khóa gần đúng</p>
+    <div class="search"><label><u data-ic="search"></u><input id="q" placeholder="Tìm file" aria-label="Tìm kiếm"></label><button id="qb">Tìm kiếm</button></div>
+    <p class="hint">Gõ có dấu hay không dấu đều được.</p>
   </div>
   <div id="list"></div>
 </main>
@@ -105,7 +105,7 @@ t=t||(typeof CONFIG!=="undefined"&&CONFIG.theme)||"Hanh";document.documentElemen
   <div class="mh"><div class="thumb" id="m-th"></div><div><h2 id="m-t"></h2><small id="m-c"></small></div><button class="x" id="m-x" aria-label="Đóng"><u data-ic="x"></u></button></div>
   <div class="tabs"><button class="on" data-t="a">CHI TIẾT</button><button data-t="b">HD SỬ DỤNG</button></div>
   <div id="tab-a" class="box"><h4>CHI TIẾT</h4>
-    <div class="row"><span class="i">♥</span><div><b class="hl">Thả tim:</b> để lưu file vào mục Yêu thích nếu sau cần dùng.</div></div>
+    <div class="row"><span class="i">♥</span><div><b class="hl">Thả tim:</b> để lưu file vào mục Yêu thích.</div></div>
     <div class="row"><span class="i">✦</span><div id="m-d"></div></div>
     <div class="row"><span class="i">☕</span><div>Cần hỗ trợ, hãy liên hệ Admin qua nút bên dưới.</div></div>
     <a class="adm" id="m-adm" href="#" target="_blank" rel="noopener"><u data-ic="user"></u>ADMIN</a>

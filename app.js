@@ -2,6 +2,15 @@
    APP.JS — logic của trang. Nội dung sửa ở config.js, màu sửa ở theme.css.
    ========================================================================== */
 "use strict";
+/* Đọc THU_VIEN trong config.js. Không cần sửa đoạn này. */
+const LINKS = {}, NOTES = {}, TAGS = {};
+const CATS = [{ id:"all", name:"Tất cả", icon:"cat-all" }, ...THU_VIEN.map(n => ({ id:n.danhmuc, name:n.danhmuc, icon:n.anh }))];
+const TYPES = [...new Set(THU_VIEN.flatMap(n => n.file.map(f => f.loai).filter(Boolean)))];
+const APPS = THU_VIEN.map(n => ({ section:n.danhmuc, title:n.danhmuc, defaults:{}, items:n.file.map(f => {
+  (f.mac || []).forEach(m => TAGS[m] = m === "iOS" ? [m, "ios", "apple"] : m === "Windows" ? [m, "win", "win"] : [m, "Web"]);
+  return { name:f.ten, desc:f.mota, link:f.link || "#", icon:f.anh || "", tags:f.mac || [], type:f.loai || "", game:n.danhmuc, btn:f.mo ? "ln" : "dl", new:!!f.moi };
+}) }));
+
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const root = document.documentElement;
@@ -261,7 +270,7 @@ function render() {
     if (sort === "az") its.sort((a, b) => a.x.name.localeCompare(b.x.name, "vi"));
     if (sort === "new") its.sort((a, b) => Number(b.x.new) - Number(a.x.new));
     out.push(
-      `<div class="sec rv"><span class="tag">${ico(s.ic || "pin")}${esc(s.section)}</span><em>// ${esc(CONFIG.brand)}</em></div>` +
+      `<div class="sec rv"><span class="tag">${ico(s.ic || "pin")}${esc(s.section)}</span></div>` +
       `<div class="head rv"><b>☭</b>${esc(s.title)}<span class="cnt">${its.length}</span></div>` +
       its.map(({ x, i }) => `
 <article class="card rv" data-i="${i}" tabindex="0" style="--k:${k++ % 6}">
@@ -295,7 +304,7 @@ function openModal(i) {
   const x = ITEMS[i], dl = x.btn === "dl";
   $("#m-th").outerHTML = thumb(x, "m-th");
   $("#m-t").textContent = x.name; $("#m-c").textContent = x.secRef.section;
-  $("#m-d").innerHTML = fmt(x.desc).replace(/[.\s]+$/, "") + ". Nếu gặp lỗi, hãy liên hệ Admin để được hỗ trợ.";
+  $("#m-d").innerHTML = fmt(x.desc);
   $("#m-s").innerHTML = (dl ? ["Nhấn nút TẢI FILE bên dưới", "Xem video hướng dẫn nếu mục có nhắc", "Làm theo từng bước"] : ["Nhấn nút MỞ LIÊN KẾT bên dưới", "Tải và cài đặt theo hướng dẫn", "Khởi động lại ứng dụng nếu cần"])
     .map((s, n) => `<div class="row"><span class="i">${n + 1}</span><div>${s}</div></div>`).join("");
   $("#m-dt").textContent = dl ? "TẢI FILE" : "MỞ LIÊN KẾT"; $("#m-dl").href = lk(x.link) || "#";
