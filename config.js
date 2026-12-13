@@ -38,7 +38,7 @@ const CONFIG = {
      GitHub Pages không đọc được danh sách thư mục, nên có 2 cách:
        a) ghi tên file vào files: ["a.mp3", "b.mp3"]   ← nên dùng
        b) để files rỗng [] và đặt tên 1.mp3, 2.mp3 … 20.mp3 hoặc nhac.mp3 trong music/ (tự dò) */
-  music: { dir: "music/", files: [] },
+  music: { dir: "music/", files: ["dung.m4a", "nhac.mp4", "timem.mp4"] },
   volume: 1,
 
   background: { streaks: 3, floor: true },
