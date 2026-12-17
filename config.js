@@ -110,7 +110,7 @@ const ICONS = {
   "discord":        favicon("discord.com")
 };
 
-const BLOG_URL = "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html";
+const BLOG_URL = "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color_0706270745.html";
 
 const THU_VIEN = [
   {
