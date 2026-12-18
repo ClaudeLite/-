@@ -110,8 +110,6 @@ const ICONS = {
   "discord":        favicon("discord.com")
 };
 
-const BLOG_URL = "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color_0706270745.html";
-
 const THU_VIEN = [
   {
     danhmuc: "Source web",
@@ -121,11 +119,10 @@ const THU_VIEN = [
         ten:  "Source web 20/10 Hành Tinh",
         mota: "Chỉnh lại tên lời nhắn rồi push lên (sửa tên và lời nhắn rồi đẩy lên web)",
         loai: "SCR",
-        link: `${BLOG_URL}#src2010`,
+        link: "https://drive.google.com/file/d/1ma1PfEU0rTIBVfDbwbIEWGFljgw4SUJz/view?usp=drivesdk",
         anh:  "phunu.jpeg",
         mac:  ["GitHub"],
-        moi:  true,
-        mo:   true
+        moi:  true
       },
       {
         ten:  "Source Hanh Dev",
@@ -162,10 +159,9 @@ const THU_VIEN = [
         ten:  "CONFIG UNLOCK PREMIUM 10 APP",
         mota: "YouTube, Spotify, PicsArt,...",
         loai: "CONFIG",
-        link: `${BLOG_URL}#config10`,
+        link: "https://raw.githubusercontent.com/Gaucuto/ver2promax/refs/heads/main/10in1",
         anh:  "premium10",
-        mac:  ["iOS"],
-        mo:   true
+        mac:  ["iOS"]
       }
     ]
   },
@@ -177,10 +173,9 @@ const THU_VIEN = [
         ten:  "IPA AIRCARD",
         mota: "Cài passcode — Nhớ xem video PATCH bằng 3105",
         loai: "IPA",
-        link: `${BLOG_URL}#aircard`,
+        link: "https://drive.google.com/file/d/1X_HAF59SGUoN4PKNMvkATMO1wqU1Fqmv/view?usp=drivesdk",
         anh:  "https://github.com/Mak5er/AirCard-iOS/blob/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon.png?raw=true",
-        mac:  ["iOS"],
-        mo:   true
+        mac:  ["iOS"]
       },
     ]
   },
@@ -365,7 +360,7 @@ const THU_VIEN = [
         ten:  "Fc Mobile",
         mota: "Cập nhật 3/10",
         loai: "IPA",
-        link: `${BLOG_URL}#fcmobile`,
+        link: "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html?m=1",
         anh:  "fc-mobile",
         mo:   true
       },
@@ -430,7 +425,7 @@ const THU_VIEN = [
         ten:  "YOUTUBE PREMIUM",
         mota: "Đã cập nhật 14/12",
         loai: "IPA",
-        link: `${BLOG_URL}#youtube`,
+        link: "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html?m=1",
         anh:  "youtube",
         mo:   true,
         moi:  true
@@ -470,7 +465,7 @@ const THU_VIEN = [
         ten:  "IPA SPOTIFY TauRus",
         mota: "Unlock Premium • Mod Apple Music",
         loai: "IPA",
-        link: `${BLOG_URL}#spotify`,
+        link: "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html?m=1",
         anh:  "spotify",
         mo:   true,
         moi: true
@@ -479,7 +474,7 @@ const THU_VIEN = [
         ten:  "IPA Facebook",
         mota: "Kháng Cáo Mở Khoá Acc",
         loai: "IPA",
-        link: `${BLOG_URL}#facebook`,
+        link: "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html?m=1",
         anh:  "https://static.vecteezy.com/system/resources/previews/021/495/985/non_2x/facebook-social-media-logo-icon-free-png.png",
         mo:   true,
         moi: true
@@ -496,7 +491,7 @@ const THU_VIEN = [
         ten:  "Call",
         mota: "Nhập Số Điện Thoại Rồi Run",
         loai: "IPA",
-        link: `${BLOG_URL}#call`,
+        link: "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html?m=1",
         anh:  "https://marketplace.canva.com/4b6zY/MAEhqC4b6zY/1/tl/canva-call-MAEhqC4b6zY.png",
         mo:   true,
         moi:  true
@@ -505,7 +500,7 @@ const THU_VIEN = [
         ten:  "5031 IPA",
         mota: "App 5031 Tiện Ích Hơn 3105",
         loai: "IPA",
-        link: `${BLOG_URL}#5031`,
+        link: "https://hanhonuslink.blogspot.com/2026/12/tai-ung-dung-hanh-onus-root-color.html?m=1",
         anh:  "./icon/5031.png",
         mo:   true,
         moi: true
@@ -520,10 +515,9 @@ const THU_VIEN = [
         ten:  "CapCut Pro",
         mota: "Thêm Vào 3105/5031",
         loai: "3105",
-        link: `${BLOG_URL}#capcut3105`,
+        link: "https://drive.google.com/file/d/1IjddBUtk3KDQVj-YxEp_dknPI0PakLuc/view?usp=drivesdk",
         anh:  "https://mwallx.com/ipa/3105/app-icon.png",
-        mac:  ["iOS"],
-        mo:   true
+        mac:  ["iOS"]
       }
     ]
   }
