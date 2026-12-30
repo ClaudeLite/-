@@ -1,0 +1,62 @@
+/* Liquid Glass cho web: kính chỉ dùng cho lớp điều khiển nổi, nội dung giữ nguyên. */
+html body :is(.pill,.sq,#player,#player .m,#player .p,#np,.sheet,#toast,#modal .x,.tabs button){
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 55%,rgba(255,255,255,.13));
+  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid rgba(255,255,255,.28);outline:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.28);
+  color:#fff}
+html body :is(.pill,.sq,#player,#player .m,#player .p,#np,.sheet,#toast,.tabs button)::before,
+html body :is(.pill,.sq,#player,#player .m,#player .p,.tabs button)::after{display:none}
+html body :is(.sq,#player .m,#player .p,#modal .x){border-radius:50%}
+html body :is(.pill,#player,#toast,.tabs button){border-radius:999px}
+/* kính không chồng lên kính */
+html body #player :is(.m,.p){-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+/* tấm trượt cần đậm hơn để chữ dễ đọc */
+html body :is(.sheet,#np){background-color:rgba(18,14,24,.68);border-radius:32px}
+/* chỉ nút chính được tô màu */
+html body :is(.cta,.btn-main){border-radius:999px;border:1px solid rgba(255,255,255,.4)}
+/* bấm vào thì kính co lại rồi nảy */
+html body :is(.sq,.cta,.btn-main,.tabs button,#player button){transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+html body :is(.sq,.cta,.btn-main,.tabs button,#player button):active{transform:scale(.9)}
+@media (prefers-reduced-transparency:reduce){html body :is(.pill,.sq,#player,#np,.sheet,#toast,.tabs button){background:#1c1826;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){html body :is(.sq,.cta,.btn-main,.tabs button,#player button){transition:none}}
+/* tab đang chọn */
+html body .tabs button.on{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.62));color:#1b1024}
+
+/* ===== Kính toàn trang (xóa đoạn này để về bản chỉ có kính ở nút điều khiển) ===== */
+html body :is(.card,.stat,.soc,.qt,.flt,.search,.head,.box,.tag,.name,.chips button,.ft button,.sort select,.btn,.adm,.gate-card){
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));
+  border:1px solid rgba(255,255,255,.24);outline:0;border-radius:22px;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 8px 22px rgba(0,0,0,.24)}
+/* làm mờ nền chỉ ở khối lớn để iPhone không giật */
+html body :is(.card,.stat,.soc,.flt,.gate-card){-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+html body :is(.card,.stat,.soc,.qt,.flt,.search,.head,.box,.tag,.name,.chips button,.ft button)::before,
+html body :is(.stat,.soc,.qt,.search,.head,.tag,.name,.chips button,.ft button)::after{display:none}
+html body :is(.tag,.name,.ft button,.sort select,.adm){border-radius:999px}
+html body :is(.chips button,.ft button,.qt).on{background:rgba(255,255,255,.8);color:#1b1024}
+html body :is(.cta,.btn-main){box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 26px rgba(0,0,0,.3)}
+html body .bar{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);outline:0;border-radius:28px;box-shadow:none}
+html body .bar::before,html body .bar::after{display:none}
+
+/* nhiễu tivi ở avatar */
+.tv{position:absolute;border-radius:50%;z-index:5;pointer-events:none;image-rendering:pixelated}
+.jit{animation:jit .12s steps(2) infinite}@keyframes jit{25%{transform:translate(-5px,1px)}75%{transform:translate(5px,-1px)}}
+/* bảng nhạc */
+#mp{margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:88vh;padding:12px 20px calc(22px + env(safe-area-inset-bottom));border:1px solid #ffffff40;border-radius:38px 38px 0 0;color:#fff;text-align:center;background:linear-gradient(160deg,#ffffff38,#ffffff0d 45%,#ffffff1c),#17131fb8;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);box-shadow:inset 0 1px 0 #ffffff80}
+#mp[open]{animation:mpu .4s cubic-bezier(.2,.9,.3,1.1)}@keyframes mpu{from{transform:translateY(100%)}}#mp::backdrop{background:#0006}
+#mp .grip{display:block;width:44px;height:5px;border-radius:9px;background:#fff7;margin:0 auto 14px}
+#mp .art{width:130px;height:130px;margin:auto;border-radius:30px;display:grid;place-items:center;font-size:54px;background:conic-gradient(from 40deg,#c9a2ff,#69d9ff,#ff8fc7,#c9a2ff);transition:transform .5s cubic-bezier(.3,1.8,.5,1);transform:scale(.85)}#mp.on .art{transform:none}
+#mp .nm{display:block;margin:14px 0;font-size:18px;overflow-wrap:anywhere}#mp input{width:100%;accent-color:#fff}#mp .tm{display:flex;justify-content:space-between;font-size:12px;opacity:.7}
+#mp button{font:inherit;color:inherit;border:1px solid #ffffff38;background:#ffffff1c;border-radius:99px;min-width:48px;height:48px;padding:0 12px;box-shadow:inset 0 1px 0 #ffffff66;transition:transform .35s cubic-bezier(.3,1.9,.5,1)}#mp button:active{transform:scale(.88)}
+#mp .ctl{display:flex;justify-content:center;gap:8px;margin:14px 0}#mp .big{width:64px;height:64px;margin-top:-8px}#mp .sel{background:#ffffffd9;color:#171020}
+#mp .ls{display:grid;gap:8px;max-height:165px;overflow:auto}#mp .ls button{text-align:left;min-height:44px}
+
+/* viền Liquid Glass quanh ảnh file, thay cho đường chỉ */
+html body .thumb,html body .thumb.has{position:relative;isolation:isolate;padding:4px;border:0;outline:0;border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.1) 38%,rgba(255,255,255,.06) 62%,rgba(255,255,255,.38));
+  -webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.35)}
+html body .thumb img{border-radius:13px;display:block}
+/* vệt sáng phản chiếu trên mặt kính */
+html body .thumb::after{content:"";display:block;position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(155deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%)}
